@@ -32,6 +32,7 @@ a:link, a:visited {
 
 .wordmark {
     color: var(--text-red);
+    font-style: italic;
 }
 
 #what-is {
