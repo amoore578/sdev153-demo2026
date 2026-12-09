@@ -75,6 +75,10 @@ th, td {
     max-width: 100%;
 }
 
+#forecast {
+    color: #22eeff;
+}
+
 @media screen and (min-width: 600px) {
     .gallery {
         grid-template-columns: auto auto;
