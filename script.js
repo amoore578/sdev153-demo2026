@@ -13,9 +13,37 @@ function domLoaded() {
 
     // for random image
     let randomizeImageBtn = document.querySelector(`#randomizeImage`);
-    if (randomizeImageBtn) {
+    if (randomizeImageBtn !== null) {
         randomizeImage();
         randomizeImageBtn.addEventListener("click", randomizeImage);
+    }
+
+    // for dark mode toggle
+    let darkModeCheckbox = document.querySelector(`#darkMode`);
+    let mqDarkMode = window.matchMedia(`(prefers-color-scheme: dark)`);
+    if (darkModeCheckbox !== null) {
+        // if local preference already exists, then use that,
+        // otherwise check media query
+        if (localStorage.getItem("darkMode") !== null) {
+            darkModeCheckbox.checked = (localStorage.getItem("darkMode") !== "false");
+        } else {
+            darkModeCheckbox.checked = mqDarkMode.matches;
+        }
+        switchDarkMode();
+        mqDarkMode.addEventListener("change", function() {
+            darkModeCheckbox.checked = mqDarkMode.matches;
+            switchDarkMode();
+        });
+        darkModeCheckbox.addEventListener("input", switchDarkMode);
+        // note this function is local to where checkbox exists
+        function switchDarkMode() {
+            if (darkModeCheckbox.checked) {
+                document.querySelector(`body`).classList.add("dark");
+            } else {
+                document.querySelector(`body`).classList.remove("dark");
+            }
+            localStorage.setItem("darkMode", darkModeCheckbox.checked);
+        }
     }
 }
 
@@ -43,3 +71,4 @@ function randomizeImage() {
     let randomImageWidth = document.querySelector(`#randomImageWidth`);
     randomImageWidth.innerHTML = String(randomImageContainer.style.width);
 }
+

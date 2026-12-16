@@ -1,6 +1,8 @@
 body {
     --bg-white: #eeeeee;
+    --bg-black: #222222;
     --text-black: #222222;
+    --text-white: #eeeeee;
     --text-blue: #3366ff;
     --text-red: #ff6633;
     background-color: var(--bg-white);
@@ -11,6 +13,11 @@ body {
 
 h1, h2, h3 {
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    flex-direction: column;
 }
 
 nav ul {
@@ -35,26 +42,33 @@ a:link, a:visited {
     font-style: italic;
 }
 
-#what-is {
-    background-color: aquamarine;
-}
+/* Figures on home page */
 
 .figure-image-container img {
     max-width: 100%;
+}
+
+#what-is {
+    background-color: aquamarine;
 }
 
 #what-do {
     background-color: pink;
 }
 
+/* Table */
+
 table {
     width: 100%;
+    border-collapse: collapse;
 }
 
 th, td {
-    border: 1px solid var(--text-black);
+    border: 2px solid var(--text-black);
     padding: 0.25em;
 }
+
+/* Gallery */
 
 .gallery {
     display: grid;
@@ -67,6 +81,8 @@ th, td {
     max-width: 100%;
 }
 
+/* Random image */
+
 #randomImageContainer {
     width: 50%;
 }
@@ -75,9 +91,13 @@ th, td {
     max-width: 100%;
 }
 
+/* Forecast */
+
 #forecast {
     color: #22eeff;
 }
+
+/* Breakpoints */
 
 @media screen and (min-width: 600px) {
     .gallery {
@@ -86,6 +106,10 @@ th, td {
 }
 
 @media screen and (min-width: 800px) {
+    header {
+        flex-direction: row;
+        justify-content: space-between;
+    }
     nav ul {
         gap: 2em;
         flex-direction: row;
@@ -106,4 +130,22 @@ th, td {
     .gallery {
         grid-template-columns: auto auto auto;
     }
+}
+
+/* Dark mode */
+body.dark {
+    background-color: var(--bg-black);
+    color: var(--bg-white);
+}
+body.dark th, body.dark td {
+    border-color: var(--text-white);
+}
+body.dark nav ul li {
+    background-color: #000000;
+}
+body.dark #what-is {
+    background-color: darkblue;
+}
+body.dark #what-do {
+    background-color: maroon;
 }
